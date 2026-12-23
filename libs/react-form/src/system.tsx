@@ -113,6 +113,7 @@ export function createFormSystem<
     const R extends TypedRendererRegistry
 >(config: { renderers: R }): TypedFormSystem<R> {
     const renderers = Object.freeze({ ...config.renderers });
+    // biome-ignore lint/correctness/noComponentHookFactories: A form system is created outside render and binds its own registry.
     function TypedField<
         TSchema extends ObjectSchemaBuilder<any, any, any>,
         TDescriptor extends FieldDescriptor
@@ -139,6 +140,7 @@ export function createFormSystem<
             />
         );
     }
+    // biome-ignore lint/correctness/noComponentHookFactories: Each form system exposes a provider for its own registry.
     function Provider({ children }: { children: ReactNode }): ReactNode {
         return (
             <FormSystemProvider renderers={renderers}>

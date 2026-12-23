@@ -1,16 +1,10 @@
 import { batching } from '@cleverbrush/client/batching';
-import {
-    propagation,
-    SpanKind,
-    SpanStatusCode,
-    trace
-} from '@opentelemetry/api';
-import { W3CTraceContextPropagator } from '@opentelemetry/core';
+import { SpanKind, SpanStatusCode, trace } from '@opentelemetry/api';
 import {
     InMemorySpanExporter,
-    SimpleSpanProcessor
-} from '@opentelemetry/sdk-trace-base';
-import { NodeTracerProvider } from '@opentelemetry/sdk-trace-node';
+    SimpleSpanProcessor,
+    TracerProvider
+} from '@opentelemetry/sdk-trace';
 import {
     afterAll,
     beforeAll,
@@ -20,21 +14,21 @@ import {
     it,
     vi
 } from 'vitest';
+import { registerTracer, shutdownTracer } from '../test-fixtures/tracer.js';
 import { clientTracingMiddleware } from './client.js';
 import { tracingMiddleware } from './middleware/tracing.js';
 
 const exporter = new InMemorySpanExporter();
-const provider = new NodeTracerProvider({
-    spanProcessors: [new SimpleSpanProcessor(exporter)]
+const provider = new TracerProvider({
+    spanProcessors: [new SimpleSpanProcessor({ exporter })]
 });
 
 beforeAll(() => {
-    provider.register();
-    propagation.setGlobalPropagator(new W3CTraceContextPropagator());
+    registerTracer(provider);
 });
 
 afterAll(async () => {
-    await provider.shutdown();
+    await shutdownTracer(provider);
 });
 
 beforeEach(() => exporter.reset());

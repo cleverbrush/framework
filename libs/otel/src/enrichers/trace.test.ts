@@ -2,19 +2,20 @@ import { LogLevel } from '@cleverbrush/log';
 import { context, trace } from '@opentelemetry/api';
 import {
     InMemorySpanExporter,
-    SimpleSpanProcessor
-} from '@opentelemetry/sdk-trace-base';
-import { NodeTracerProvider } from '@opentelemetry/sdk-trace-node';
+    SimpleSpanProcessor,
+    TracerProvider
+} from '@opentelemetry/sdk-trace';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { registerTracer, shutdownTracer } from '../../test-fixtures/tracer.js';
 import { traceEnricher } from './trace.js';
 
 const exporter = new InMemorySpanExporter();
-const provider = new NodeTracerProvider({
-    spanProcessors: [new SimpleSpanProcessor(exporter)]
+const provider = new TracerProvider({
+    spanProcessors: [new SimpleSpanProcessor({ exporter })]
 });
 
-beforeAll(() => provider.register());
-afterAll(async () => provider.shutdown());
+beforeAll(() => registerTracer(provider));
+afterAll(() => shutdownTracer(provider));
 
 const baseEvent = {
     timestamp: new Date(),

@@ -8,12 +8,15 @@ OpenTelemetry instrumentation for the Cleverbrush framework — traces, logs, an
 ## Install
 
 ```bash
-npm install @cleverbrush/otel @opentelemetry/api
+npm install @cleverbrush/otel @opentelemetry/api@~1.10.0
 # Optional auto-instrumentations (only if you want them):
-npm install @opentelemetry/instrumentation-http@^0.222.0 \
-            @opentelemetry/instrumentation-undici@^0.25.0 \
-            @opentelemetry/instrumentation-runtime-node@^0.28.0
+npm install @opentelemetry/instrumentation-http@^0.303.0 \
+            @opentelemetry/instrumentation-undici@^0.37.0 \
+            @opentelemetry/instrumentation-runtime-node@^0.40.0
 ```
+
+See the [Framework v5-to-v6 migration guide](../../docs/MIGRATION-v6.md) when
+upgrading an existing instrumentation setup.
 
 ## Quick Start
 

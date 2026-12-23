@@ -83,8 +83,7 @@ export class PolicyBuilder {
  * The result of an authorization check performed by {@link AuthorizationService.authorize}.
  */
 export type AuthorizationResult =
-    | { allowed: true }
-    | { allowed: false; reason: string };
+    { allowed: true } | { allowed: false; reason: string };
 
 // ---------------------------------------------------------------------------
 // Authorization Service

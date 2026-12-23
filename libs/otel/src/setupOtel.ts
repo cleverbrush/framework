@@ -9,7 +9,7 @@ import { NodeSDK } from '@opentelemetry/sdk-node';
 import {
     BatchSpanProcessor,
     type SpanProcessor
-} from '@opentelemetry/sdk-trace-node';
+} from '@opentelemetry/sdk-trace';
 import {
     ATTR_DEPLOYMENT_ENVIRONMENT_NAME,
     ATTR_SERVICE_NAME,
@@ -198,7 +198,7 @@ export function setupOtel(config: OtelConfig): OtelHandle {
             ...(url ? { url } : {}),
             ...(headers ? { headers } : {})
         });
-        spanProcessors = [new BatchSpanProcessor(traceExporter)];
+        spanProcessors = [new BatchSpanProcessor({ exporter: traceExporter })];
     }
 
     let logRecordProcessors: BatchLogRecordProcessor[] | undefined;

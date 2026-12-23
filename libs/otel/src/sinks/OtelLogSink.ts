@@ -5,12 +5,12 @@ import {
     parseTemplate,
     renderTemplate
 } from '@cleverbrush/log';
-import { context } from '@opentelemetry/api';
 import {
+    context,
     logs,
     type Logger as OtelLogger,
     SeverityNumber
-} from '@opentelemetry/api-logs';
+} from '@opentelemetry/api';
 import { type ExceptionPolicy, sanitizeException } from '../exceptionPolicy.js';
 
 /**

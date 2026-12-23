@@ -1,19 +1,20 @@
 import { context, trace } from '@opentelemetry/api';
 import {
     InMemorySpanExporter,
-    SimpleSpanProcessor
-} from '@opentelemetry/sdk-trace-base';
-import { NodeTracerProvider } from '@opentelemetry/sdk-trace-node';
+    SimpleSpanProcessor,
+    TracerProvider
+} from '@opentelemetry/sdk-trace';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { registerTracer, shutdownTracer } from '../../test-fixtures/tracer.js';
 import { instrumentKnex } from './instrumentKnex.js';
 
 const exporter = new InMemorySpanExporter();
-const provider = new NodeTracerProvider({
-    spanProcessors: [new SimpleSpanProcessor(exporter)]
+const provider = new TracerProvider({
+    spanProcessors: [new SimpleSpanProcessor({ exporter })]
 });
 
-beforeAll(() => provider.register());
-afterAll(async () => provider.shutdown());
+beforeAll(() => registerTracer(provider));
+afterAll(() => shutdownTracer(provider));
 beforeEach(() => exporter.reset());
 
 /**

@@ -26,12 +26,7 @@ export type LogLevel = (typeof LogLevel)[keyof typeof LogLevel];
  * Log level name strings for configuration and display.
  */
 export type LogLevelName =
-    | 'trace'
-    | 'debug'
-    | 'information'
-    | 'warning'
-    | 'error'
-    | 'fatal';
+    'trace' | 'debug' | 'information' | 'warning' | 'error' | 'fatal';
 
 const levelNameMap: Record<LogLevelName, LogLevel> = {
     trace: LogLevel.Trace,

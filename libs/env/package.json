@@ -51,7 +51,7 @@
     "type": "module",
     "devDependencies": {
         "@cleverbrush/schema": "*",
-        "@types/node": "^25.4.0"
+        "@types/node": "^24.19.5"
     },
     "types": "./dist/index.d.ts",
     "version": "5.2.0"

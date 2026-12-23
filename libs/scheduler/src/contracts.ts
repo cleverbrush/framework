@@ -12,12 +12,7 @@ export type JsonValue =
     | { [key: string]: JsonValue };
 /** Persisted lifecycle state. */
 export type RunStatus =
-    | 'queued'
-    | 'running'
-    | 'retry_wait'
-    | 'succeeded'
-    | 'failed'
-    | 'cancelled';
+    'queued' | 'running' | 'retry_wait' | 'succeeded' | 'failed' | 'cancelled';
 /** Bounded persisted error, without stack or arbitrary exception properties. */
 export type JobError = { code: string; message: string };
 /** maxAttempts includes the first execution and lease-expiry recovery. */

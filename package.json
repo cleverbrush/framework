@@ -1,7 +1,7 @@
 {
     "name": "cleverbrush-framework",
     "engines": {
-        "node": ">=24"
+        "node": "^24.15.0 || >=26"
     },
     "private": true,
     "version": "5.2.0",
@@ -27,28 +27,30 @@
         "release": "npm run clean && npm run build && changeset publish",
         "publish:beta": "npm run clean && npm run build && changeset version --snapshot beta && changeset publish --tag beta --no-git-tag",
         "run_scheduler": "node demos/durable-jobs/demo.ts",
-        "test": "vitest --run --typecheck",
+        "test": "vitest --run --typecheck --maxWorkers=4",
         "test:queries:integration": "vitest run --config vitest.queries.config.mts",
         "test:scheduler:integration": "vitest run --config vitest.scheduler.config.mts",
-        "test:coverage": "vitest --run --coverage && node scripts/check-coverage.mjs",
+        "test:coverage": "vitest --run --coverage --maxWorkers=4 && node scripts/check-coverage.mjs",
         "coverage:badges": "node scripts/update-coverage-badges.js",
         "test:packages": "node scripts/test-packages.mjs",
         "bench": "vitest bench --run",
-        "bench:json": "BENCH_JSON=bench-results.json vitest bench --run --project benchmarks && node scripts/relativize-bench-paths.js bench-results.json",
+        "bench:json": "node scripts/benchmark-json.mjs",
         "dev:demo": "./scripts/dev-demo.sh",
         "dev:demo:stop": "./scripts/dev-demo-stop.sh",
         "test:e2e": "npm run test -w @cleverbrush/demo-e2e",
         "test:e2e:api": "npm run test:api -w @cleverbrush/demo-e2e",
         "test:e2e:ui": "npm run test:ui -w @cleverbrush/demo-e2e",
         "test:e2e:reset": "RESET=1 npm run test -w @cleverbrush/demo-e2e",
-        "test:storage:integration": "node scripts/test-storage.mjs"
+        "test:storage:integration": "node scripts/test-storage.mjs",
+        "docs:generate": "node scripts/generate-api-docs.mjs"
     },
     "workspaces": [
         "./libs/*",
         "./demos/*",
         "./websites/shared",
         "./websites/schema",
-        "./websites/docs"
+        "./websites/docs",
+        "./scripts/api-docs"
     ],
     "keywords": [],
     "author": "Andrew Zolotukhin <andrew_zol@cleverbrush.com>",
@@ -56,27 +58,28 @@
     "type": "module",
     "overrides": {
         "monaco-editor": {
-            "dompurify": "^3.4.17"
+            "dompurify": "^3.5.2"
         }
     },
     "devDependencies": {
-        "@playwright/mcp": "^0.0.70",
-        "@biomejs/biome": "^2.4.9",
-        "@changesets/assemble-release-plan": "^7.0.0",
-        "@changesets/cli": "^3.0.3",
-        "@changesets/config": "^4.0.1",
-        "@changesets/pre": "^3.0.0",
-        "@changesets/read": "^1.0.1",
+        "@biomejs/biome": "^2.6.12",
+        "@changesets/assemble-release-plan": "^7.1.0",
+        "@changesets/cli": "^3.2.0",
+        "@changesets/config": "^4.1.0",
+        "@changesets/pre": "^3.0.1",
+        "@changesets/read": "^1.1.0",
         "@manypkg/get-packages": "^3.1.0",
-        "@testing-library/react": "^16.3.2",
-        "@vitest/coverage-v8": "^4.1.11",
-        "concurrently": "^9.1.0",
+        "@playwright/mcp": "^0.0.88",
+        "@testing-library/react": "^16.3.3",
+        "@vitest/coverage-v8": "^5.1.2",
+        "concurrently": "^10.1.0",
         "esbuild": "^0.28.2",
-        "jsdom": "^29.0.1",
-        "tsup": "^8.5.1",
-        "turbo": "^2.9.14",
-        "typedoc": "^0.28.18",
-        "typescript": "^6.0.2",
-        "vitest": "^4.1.11"
+        "jsdom": "^31.3.0",
+        "monaco-editor": "0.58.0",
+        "tsup": "^9.0.0",
+        "turbo": "^2.11.17",
+        "typescript": "7.1.2",
+        "vite": "^8.4.5",
+        "vitest": "^5.1.2"
     }
 }

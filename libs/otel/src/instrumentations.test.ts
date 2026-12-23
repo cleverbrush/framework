@@ -33,7 +33,7 @@ const peerName = '@opentelemetry/instrumentation-runtime-node';
 function peer(
     directory: string,
     name = peerName,
-    version = '0.28.0',
+    version = '0.40.0',
     code = 'export class RuntimeNodeInstrumentation { source = "fixture"; }'
 ) {
     const packageDirectory = join(directory, 'node_modules', name);
@@ -90,18 +90,18 @@ describe('instrumentations', () => {
         ['not-found', undefined, undefined],
         [
             'incompatible-version',
-            '0.29.0',
+            '0.41.0',
             'export class RuntimeNodeInstrumentation {}'
         ],
-        ['invalid-export', '0.28.0', 'export const other = true;'],
+        ['invalid-export', '0.40.0', 'export const other = true;'],
         [
             'load-failed',
-            '0.28.0',
+            '0.40.0',
             'throw new Error("https://credential@private.local");'
         ],
         [
             'constructor-failed',
-            '0.28.0',
+            '0.40.0',
             'export class RuntimeNodeInstrumentation { constructor() { throw new Error("private SQL credential"); } }'
         ]
     ] as const)(
@@ -120,7 +120,7 @@ describe('instrumentations', () => {
                 {
                     packageName: peerName,
                     reason,
-                    expectedVersionRange: '^0.28.0'
+                    expectedVersionRange: '^0.40.0'
                 }
             ]);
             expect(() => runtimeMetrics({ ...options, strict: true })).toThrow(
@@ -176,7 +176,7 @@ describe('instrumentations', () => {
         peer(
             directory,
             '@opentelemetry/instrumentation-http',
-            '0.222.0',
+            '0.303.0',
             'export class HttpInstrumentation {}'
         );
         const diagnostics: InstrumentationDiagnostic[] = [];

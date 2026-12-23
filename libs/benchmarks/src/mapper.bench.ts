@@ -1,5 +1,5 @@
 import { array, number, object, string } from '@cleverbrush/schema';
-import { bench, describe } from 'vitest';
+import { test } from 'vitest';
 import { mapper } from '../../mapper/src/index.js';
 
 const Source = object({ id: number(), name: string() });
@@ -33,12 +33,15 @@ for (const [name, source, target, rows] of [
     const expected = JSON.stringify(rows.map(sync));
     if (JSON.stringify(await Promise.all(rows.map(async))) !== expected)
         throw new Error('Benchmark variants must produce identical values');
-    describe(`Prepared mapper: ${name}`, () => {
-        bench('synchronous map', () => {
-            rows.map(sync);
-        });
-        bench('async Promise.all', async () => {
-            await Promise.all(rows.map(async));
-        });
+    test(`Prepared mapper: ${name}`, async ({ bench }) => {
+        await bench.compare(
+            bench('synchronous map', () => {
+                rows.map(sync);
+            }),
+            bench('async Promise.all', async () => {
+                await Promise.all(rows.map(async));
+            }),
+            { time: 500 }
+        );
     });
 }
