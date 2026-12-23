@@ -74,12 +74,12 @@ WORKDIR /app
 # Copy only what is needed at runtime
 # @cleverbrush/* packages are bundled by tsup (noExternal), so only
 # third-party deps (knex, pg, google-auth-library, etc.) are needed.
-COPY --from=builder /app/runtime_modules/ ./node_modules/
-COPY --from=builder /app/demos/todo-backend/dist/ ./dist/
-COPY --from=builder /app/demos/todo-backend/migrations/ ./migrations/
+COPY --chown=appuser:appgroup --from=builder /app/runtime_modules/ ./node_modules/
+COPY --chown=appuser:appgroup --from=builder /app/demos/todo-backend/dist/ ./dist/
+COPY --chown=appuser:appgroup --from=builder /app/demos/todo-backend/migrations/ ./migrations/
 
 # Create logs directory for file sink
-RUN mkdir -p /app/logs && chown -R appuser:appgroup /app /app/migrations
+RUN mkdir -p /app/logs && chown appuser:appgroup /app /app/logs
 USER appuser
 
 ENV NODE_ENV=production
