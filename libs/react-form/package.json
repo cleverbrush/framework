@@ -9,8 +9,8 @@
         "@cleverbrush/schema": "^5.2.0"
     },
     "devDependencies": {
-        "@types/react": "^19.0.0",
-        "react": "^19.0.0"
+        "@types/react": "^19.3.4",
+        "react": "^19.3.1"
     },
     "peerDependencies": {
         "react": ">=18.0.0"

@@ -1,5 +1,5 @@
 import Knex from 'knex';
-import { bench, describe } from 'vitest';
+import { test } from 'vitest';
 import {
     number,
     object,
@@ -25,31 +25,34 @@ const warmed = template();
 warmed.toSQL('John', 18);
 let value = 18;
 
-describe('parameterized queries (no database)', () => {
-    bench('construct a template', () => {
-        template();
-    });
-    bench('construct and compile on first use', () => {
-        template().toSQL('John', value++ % 80);
-    });
-    bench('bind a warmed statement', () => {
-        warmed.toSQL('John', value++ % 80);
-    });
-    bench('rebuild and compile an ordinary query', () => {
-        query(knex, User)
-            .where(t => t.name, 'John')
-            .where(t => t.age, '>=', value++ % 80)
-            .orderBy(t => t.id)
-            .limit(10)
-            .compile()
-            .toSQL();
-    });
-    bench('materialize and compile a bound reader', () => {
-        warmed
-            .query('John', value++ % 80)
-            .compile()
-            .toSQL();
-    });
+test('parameterized queries (no database)', async ({ bench }) => {
+    await bench.compare(
+        bench('construct a template', () => {
+            template();
+        }),
+        bench('construct and compile on first use', () => {
+            template().toSQL('John', value++ % 80);
+        }),
+        bench('bind a warmed statement', () => {
+            warmed.toSQL('John', value++ % 80);
+        }),
+        bench('rebuild and compile an ordinary query', () => {
+            query(knex, User)
+                .where(t => t.name, 'John')
+                .where(t => t.age, '>=', value++ % 80)
+                .orderBy(t => t.id)
+                .limit(10)
+                .compile()
+                .toSQL();
+        }),
+        bench('materialize and compile a bound reader', () => {
+            warmed
+                .query('John', value++ % 80)
+                .compile()
+                .toSQL();
+        }),
+        { time: 500 }
+    );
 });
 
 // Exercise the real Knex runner and decoder with an in-memory driver response.
@@ -68,11 +71,14 @@ const executeWarmed = query(executionDb, User).where(
     parameter('id')
 );
 executeWarmed.toSQL(1);
-describe('query execution (stubbed database)', () => {
-    bench('execute a warmed statement and decode', async () => {
-        await executeWarmed(1);
-    });
-    bench('rebuild, execute and decode', async () => {
-        await query(executionDb, User).where(t => t.id, 1);
-    });
+test('query execution (stubbed database)', async ({ bench }) => {
+    await bench.compare(
+        bench('execute a warmed statement and decode', async () => {
+            await executeWarmed(1);
+        }),
+        bench('rebuild, execute and decode', async () => {
+            await query(executionDb, User).where(t => t.id, 1);
+        }),
+        { time: 500 }
+    );
 });

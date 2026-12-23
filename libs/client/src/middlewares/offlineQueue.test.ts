@@ -19,6 +19,7 @@ describe('offlineQueue middleware', () => {
     });
 
     afterEach(() => {
+        vi.unstubAllGlobals();
         vi.useRealTimers();
     });
 
@@ -147,23 +148,15 @@ describe('offlineQueue middleware', () => {
     });
 
     test('works in non-browser environments (defaults online)', async () => {
-        const originalWindow = globalThis.window;
-        const originalNavigator = globalThis.navigator;
-        (globalThis as any).window = undefined;
-        (globalThis as any).navigator = undefined;
+        vi.stubGlobal('navigator', undefined);
+        vi.stubGlobal('window', undefined);
 
-        try {
-            const mw = offlineQueue();
-            const next = vi.fn().mockResolvedValue(jsonResponse({ ok: true }));
+        const mw = offlineQueue();
+        const next = vi.fn().mockResolvedValue(jsonResponse({ ok: true }));
+        const response = await mw(next)('/api/todos', { method: 'POST' });
 
-            const response = await mw(next)('/api/todos', { method: 'POST' });
-
-            expect(response).toBeDefined();
-            expect(next).toHaveBeenCalledTimes(1);
-        } finally {
-            (globalThis as any).window = originalWindow;
-            (globalThis as any).navigator = originalNavigator;
-        }
+        expect(response).toBeDefined();
+        expect(next).toHaveBeenCalledTimes(1);
     });
 
     test('store.isReplaying is true during flush', async () => {

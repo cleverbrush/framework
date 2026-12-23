@@ -50,6 +50,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+    agentRules: false,
+    experimental: { agentUpgrade: false },
     output: 'standalone',
     transpilePackages: [
         '@t3-oss/env-nextjs',

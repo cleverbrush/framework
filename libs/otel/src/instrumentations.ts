@@ -181,7 +181,7 @@ export function outboundHttpInstrumentations(
             {
                 packageName: '@opentelemetry/instrumentation-http',
                 exportName: 'HttpInstrumentation',
-                minor: 222
+                minor: 303
             },
             options
         ),
@@ -189,7 +189,7 @@ export function outboundHttpInstrumentations(
             {
                 packageName: '@opentelemetry/instrumentation-undici',
                 exportName: 'UndiciInstrumentation',
-                minor: 25
+                minor: 37
             },
             options
         )
@@ -226,7 +226,7 @@ export function runtimeMetrics(
         {
             packageName: '@opentelemetry/instrumentation-runtime-node',
             exportName: 'RuntimeNodeInstrumentation',
-            minor: 28
+            minor: 40
         },
         options
     );

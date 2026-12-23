@@ -1,4 +1,4 @@
-import { bench, describe } from 'vitest';
+import { test } from 'vitest';
 import {
     cbObjectNested,
     invalidObjectNested,
@@ -8,40 +8,40 @@ import {
     zodObjectNested
 } from './schemas/index.js';
 
-describe('Nested object validation (valid input)', () => {
-    bench('@cleverbrush/schema', () => {
-        cbObjectNested.validate(validObjectNested);
-    });
-
-    bench('zod', () => {
-        zodObjectNested.safeParse(validObjectNested);
-    });
-
-    bench('yup', () => {
-        yupObjectNested.validateSync(validObjectNested);
-    });
-
-    bench('joi', () => {
-        joiObjectNested.validate(validObjectNested);
-    });
+test('Nested object validation (valid input)', async ({ bench }) => {
+    await bench.compare(
+        bench('@cleverbrush/schema', () => {
+            cbObjectNested.validate(validObjectNested);
+        }),
+        bench('zod', () => {
+            zodObjectNested.safeParse(validObjectNested);
+        }),
+        bench('yup', () => {
+            yupObjectNested.validateSync(validObjectNested);
+        }),
+        bench('joi', () => {
+            joiObjectNested.validate(validObjectNested);
+        }),
+        { time: 500 }
+    );
 });
 
-describe('Nested object validation (invalid input)', () => {
-    bench('@cleverbrush/schema', () => {
-        cbObjectNested.validate(invalidObjectNested);
-    });
-
-    bench('zod', () => {
-        zodObjectNested.safeParse(invalidObjectNested);
-    });
-
-    bench('yup', () => {
-        try {
-            yupObjectNested.validateSync(invalidObjectNested);
-        } catch {}
-    });
-
-    bench('joi', () => {
-        joiObjectNested.validate(invalidObjectNested);
-    });
+test('Nested object validation (invalid input)', async ({ bench }) => {
+    await bench.compare(
+        bench('@cleverbrush/schema', () => {
+            cbObjectNested.validate(invalidObjectNested);
+        }),
+        bench('zod', () => {
+            zodObjectNested.safeParse(invalidObjectNested);
+        }),
+        bench('yup', () => {
+            try {
+                yupObjectNested.validateSync(invalidObjectNested);
+            } catch {}
+        }),
+        bench('joi', () => {
+            joiObjectNested.validate(invalidObjectNested);
+        }),
+        { time: 500 }
+    );
 });

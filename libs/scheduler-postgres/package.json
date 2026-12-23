@@ -30,7 +30,7 @@
         "pg": ">=8"
     },
     "devDependencies": {
-        "@types/node": "^25.4.0"
+        "@types/node": "^24.19.5"
     },
     "scripts": {
         "build": "tsup && tsc --project tsconfig.build.json --emitDeclarationOnly",

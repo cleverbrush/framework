@@ -1,5 +1,6 @@
 {
-    "$schema": "https://biomejs.dev/schemas/2.4.9/schema.json",
+    "root": false,
+    "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
     "vcs": {
         "enabled": true,
         "clientKind": "git",
@@ -14,7 +15,7 @@
     "linter": {
         "enabled": true,
         "rules": {
-            "recommended": true,
+            "preset": "recommended",
             "suspicious": {
                 "noExplicitAny": "off",
                 "noImplicitAnyLet": "off"

@@ -16,7 +16,7 @@ interface Props {
     onMount?: (editor: unknown, monaco: unknown) => void;
 }
 
-const monacoVsPath = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs';
+const monacoVsPath = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.58.0/min/vs';
 
 let monacoPrepared = false;
 

@@ -1,4 +1,5 @@
 [
+  { "version": "v6.0.0", "path": "v6.0.0/index.html" },
   { "version": "v5.2.0", "path": "v5.2.0/index.html" },
   { "version": "v5.1.0", "path": "v5.1.0/index.html" },
   { "version": "v5.0.0", "path": "v5.0.0/index.html" },

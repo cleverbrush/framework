@@ -7,11 +7,12 @@ import {
 import {
     type Context,
     context,
+    logs,
     propagation,
     ROOT_CONTEXT,
+    SeverityNumber,
     trace
 } from '@opentelemetry/api';
-import { logs, SeverityNumber } from '@opentelemetry/api-logs';
 import {
     InMemoryLogRecordExporter,
     LoggerProvider,
@@ -19,10 +20,11 @@ import {
 } from '@opentelemetry/sdk-logs';
 import {
     InMemorySpanExporter,
-    SimpleSpanProcessor
-} from '@opentelemetry/sdk-trace-base';
-import { NodeTracerProvider } from '@opentelemetry/sdk-trace-node';
+    SimpleSpanProcessor,
+    TracerProvider
+} from '@opentelemetry/sdk-trace';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { registerTracer, shutdownTracer } from '../../test-fixtures/tracer.js';
 import { traceEnricher } from '../enrichers/trace.js';
 import { otelLogSink } from './OtelLogSink.js';
 
@@ -44,18 +46,19 @@ const loggerProvider = new LoggerProvider({
 });
 
 const spanExporter = new InMemorySpanExporter();
-const tracerProvider = new NodeTracerProvider({
-    spanProcessors: [new SimpleSpanProcessor(spanExporter)]
+const tracerProvider = new TracerProvider({
+    spanProcessors: [new SimpleSpanProcessor({ exporter: spanExporter })]
 });
 
 beforeAll(() => {
     logs.setGlobalLoggerProvider(loggerProvider);
-    tracerProvider.register();
+    registerTracer(tracerProvider);
 });
 
 afterAll(async () => {
     await loggerProvider.shutdown();
-    await tracerProvider.shutdown();
+    logs.disable();
+    await shutdownTracer(tracerProvider);
 });
 
 beforeEach(() => {

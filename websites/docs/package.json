@@ -9,15 +9,15 @@
     },
     "dependencies": {
         "@cleverbrush/website-shared": "*",
-        "next": "^16.4.3",
-        "performative-ui": "^0.3.0",
-        "react": "^19.1.0",
-        "react-dom": "^19.1.0"
+        "next": "^16.5.3",
+        "performative-ui": "^0.7.0",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1"
     },
     "devDependencies": {
-        "@types/node": "^22.15.19",
-        "@types/react": "^19.1.6",
-        "@types/react-dom": "^19.1.6",
-        "typescript": "^5.8.3"
+        "@types/node": "^24.19.5",
+        "@types/react": "^19.3.4",
+        "@types/react-dom": "^19.3.0",
+        "typescript": "7.1.2"
     }
 }

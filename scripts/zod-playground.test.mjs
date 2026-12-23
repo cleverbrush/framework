@@ -2,11 +2,11 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
 import { extern, number, object } from '@cleverbrush/schema';
 import { describe, expect, it } from 'vitest';
 import { zodDeclarations } from '../websites/schema/app/playground/zodDeclarations.ts';
+import { typescriptCli } from './typescript-cli.mjs';
 
 describe('Zod playground assets', () => {
     it('composes bundled Zod schemas through Standard Schema interop', () => {
@@ -49,11 +49,11 @@ Address.safeParse(address);`);
                 files: ['consumer.ts']
             }));
             // Keep compiler memory out of the long-lived Vitest worker.
-            execFileSync(process.execPath, [fileURLToPath(new URL(
-                '../node_modules/typescript/bin/tsc', import.meta.url
-            )), '-p', join(directory, 'tsconfig.json')], {
-                encoding: 'utf8', timeout: 20000
-            });
+            execFileSync(
+                process.execPath,
+                [typescriptCli(), '-p', join(directory, 'tsconfig.json')],
+                { encoding: 'utf8', timeout: 20000 }
+            );
         } finally {
             rmSync(directory, { recursive: true, force: true });
         }

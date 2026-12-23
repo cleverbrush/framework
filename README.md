@@ -89,7 +89,9 @@ ES modules.
 
 ## Development
 
-Use Node.js 24 or newer and npm 11. Install the Node version in `.nvmrc`.
+Use the latest Node.js 24 LTS patch (24.15 or newer) and npm 11. The
+repository builds and type-checks with TypeScript 7.1.2. API reference
+generation uses a private TypeDoc workspace with TypeScript 6.0.3.
 
 ```bash
 npm ci

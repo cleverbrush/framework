@@ -1,5 +1,5 @@
 # Build stage — builds the schema libraries and the Next.js website
-FROM node:22-alpine AS build
+FROM node:24-alpine AS build
 
 WORKDIR /app
 
@@ -39,7 +39,7 @@ RUN node ../../scripts/build-playground-bundle.js && node ../../scripts/generate
 RUN npm run build
 
 # Production stage — lightweight Node.js server with Next.js standalone output
-FROM node:22-alpine
+FROM node:24-alpine
 
 WORKDIR /app
 

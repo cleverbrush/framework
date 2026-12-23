@@ -191,8 +191,7 @@ type Selector<S extends ReadObject> = (
 ) => { readonly [COLUMN]: { column: string } };
 let polymorphicAliasSequence = 0;
 type PolymorphicOrder =
-    | { key: string; direction: 'asc' | 'desc' }
-    | { raw: () => Knex.Raw };
+    { key: string; direction: 'asc' | 'desc' } | { raw: () => Knex.Raw };
 
 /**
  * Immutable polymorphic read graph. Branches are combined in one PostgreSQL statement;

@@ -411,6 +411,34 @@ describe('S3 storage', () => {
             code: 'access_denied'
         });
     });
+    it('treats a missing delete as success and propagates denied deletes', async () => {
+        vi.spyOn(S3Client.prototype, 'send')
+            .mockRejectedValueOnce({ $metadata: { httpStatusCode: 404 } })
+            .mockRejectedValueOnce({ $metadata: { httpStatusCode: 403 } });
+        const storage = create();
+
+        await expect(storage.delete('missing')).resolves.toBeUndefined();
+        await expect(storage.delete('denied')).rejects.toMatchObject({
+            code: 'access_denied'
+        });
+    });
+    it('reports a premature provider close on the returned read stream', async () => {
+        const source = new PassThrough();
+        vi.spyOn(S3Client.prototype, 'send').mockResolvedValue({
+            Body: source,
+            ContentLength: 10
+        } as never);
+        const storage = create();
+        const { body } = await storage.get('truncated');
+        const failure = once(body, 'error');
+
+        source.destroy();
+
+        await expect(failure).resolves.toEqual([
+            expect.objectContaining({ code: 'provider_error' })
+        ]);
+        await storage.close();
+    });
     it('validates config and keys without making requests', async () => {
         expect(() =>
             create({ endpoint: 'https://user:secret@example.test' })

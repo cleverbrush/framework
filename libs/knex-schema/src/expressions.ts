@@ -53,8 +53,7 @@ export interface AliasedColumn<T, S = any, Nullable extends boolean = boolean> {
 }
 
 export type SelectableColumn =
-    | PropertyDescriptor<any, any, any>
-    | AliasedColumn<any>;
+    PropertyDescriptor<any, any, any> | AliasedColumn<any>;
 
 export type ColumnValue<C> =
     C extends AliasedColumn<infer T>
@@ -68,16 +67,10 @@ export type ExtremumValue<C> = ExtremumResult<ColumnValue<C>>;
 
 /** Widen numeric extrema for SQL overrides; all other columns retain their type. */
 export type ExtremumResult<T> =
-    | (NonNullable<T> extends number ? number | string : NonNullable<T>)
-    | null;
+    (NonNullable<T> extends number ? number | string : NonNullable<T>) | null;
 
 export type AggregateKind =
-    | 'count'
-    | 'countDistinct'
-    | 'sum'
-    | 'avg'
-    | 'min'
-    | 'max';
+    'count' | 'countDistinct' | 'sum' | 'avg' | 'min' | 'max';
 
 /** An aggregate description; evaluated by SQL, never once per application row. */
 export interface AggregateExpression<T> {

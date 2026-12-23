@@ -8,12 +8,12 @@
         "@cleverbrush/auth": "^5.2.0",
         "@cleverbrush/di": "^5.2.0",
         "@cleverbrush/schema": "^5.2.0",
-        "@fastify/busboy": "^3.2.2",
-        "ws": "^8.22.0"
+        "@fastify/busboy": "^3.2.7",
+        "ws": "^8.23.4"
     },
     "devDependencies": {
-        "@types/busboy": "1.5.4",
-        "@types/ws": "^8.18.1"
+        "@types/busboy": "1.5.5",
+        "@types/ws": "^8.18.2"
     },
     "description": "Schema-first HTTP server framework — schema-driven controllers, DI, auto-validation, RFC 9457 errors",
     "files": [

@@ -139,7 +139,7 @@ if (import.meta.main) {
     } else {
         const output = join(ROOT_DIR, 'websites/docs/public/api-docs/latest');
         run(process.execPath, [
-            join(ROOT_DIR, 'node_modules/typedoc/bin/typedoc'),
+            join(ROOT_DIR, 'scripts/generate-api-docs.mjs'),
             '--name',
             `Libraries v${version}`
         ]);

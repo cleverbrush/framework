@@ -19,6 +19,7 @@ export default defineConfig({
         hookTimeout: 180_000,
         projects: [
             {
+                extends: false,
                 test: {
                     name: 'api',
                     include: ['src/api/**/*.test.ts'],
@@ -28,6 +29,7 @@ export default defineConfig({
                 }
             },
             {
+                extends: false,
                 test: {
                     name: 'ui',
                     include: ['src/ui/**/*.test.ts'],

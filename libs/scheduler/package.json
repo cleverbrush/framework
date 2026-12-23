@@ -8,7 +8,7 @@
         "@cleverbrush/schema": "^5.2.0"
     },
     "devDependencies": {
-        "@types/node": "^25.4.0"
+        "@types/node": "^24.19.5"
     },
     "description": "Job Scheduler for NodeJS",
     "files": [
