@@ -1,5 +1,22 @@
 # @cleverbrush/otel
 
+## 6.0.0
+
+### Major Changes
+
+- ee2ba68: Upgrade OpenTelemetry to SDK 3.x and API 1.10. Applications using optional
+  instrumentations or the underlying `NodeSDK` should upgrade their
+  OpenTelemetry dependencies together. See the [v5-to-v6 migration guide](https://github.com/cleverbrush/framework/blob/master/docs/MIGRATION-v6.md).
+  
+  Build the framework with TypeScript 7.1.2 and refresh runtime dependencies.
+
+### Patch Changes
+
+- Updated dependencies [ee2ba68]
+  - @cleverbrush/server@6.0.0
+  - @cleverbrush/di@6.0.0
+  - @cleverbrush/log@6.0.0
+
 ## 5.2.0
 
 ### Minor Changes

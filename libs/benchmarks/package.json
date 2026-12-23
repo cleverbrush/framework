@@ -9,7 +9,7 @@
         "bench:json": "node ../../scripts/benchmark-json.mjs --stdout"
     },
     "dependencies": {
-        "@cleverbrush/schema": "^5.2.0",
+        "@cleverbrush/schema": "^6.0.0",
         "joi": "^18.3.2",
         "yup": "^1.7.1",
         "zod": "^4.6.7"

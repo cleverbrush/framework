@@ -1,5 +1,11 @@
 # @cleverbrush/schema-json
 
+## 6.0.0
+
+### Patch Changes
+
+- @cleverbrush/schema@6.0.0
+
 ## 5.2.0
 
 No changes in this release.

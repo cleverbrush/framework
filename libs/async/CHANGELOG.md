@@ -1,5 +1,9 @@
 # @cleverbrush/async
 
+## 6.0.0
+
+No changes in this release.
+
 ## 5.2.0
 
 No changes in this release.

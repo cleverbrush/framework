@@ -1,5 +1,16 @@
 # @cleverbrush/log
 
+## 6.0.0
+
+### Patch Changes
+
+- Updated dependencies [ee2ba68]
+  - @cleverbrush/server@6.0.0
+  - @cleverbrush/async@6.0.0
+  - @cleverbrush/di@6.0.0
+  - @cleverbrush/knex-clickhouse@6.0.0
+  - @cleverbrush/schema@6.0.0
+
 ## 5.2.0
 
 ### Minor Changes

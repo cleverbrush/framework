@@ -5,8 +5,8 @@
         "email": "andrew_zol@cleverbrush.com"
     },
     "dependencies": {
-        "@cleverbrush/async": "^5.2.0",
-        "@cleverbrush/deep": "^5.2.0",
+        "@cleverbrush/async": "^6.0.0",
+        "@cleverbrush/deep": "^6.0.0",
         "@clickhouse/client": "^1.26.0"
     },
     "peerDependencies": {
@@ -48,5 +48,5 @@
     },
     "type": "module",
     "types": "./dist/index.d.ts",
-    "version": "5.2.0"
+    "version": "6.0.0"
 }

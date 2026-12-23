@@ -66,9 +66,9 @@
         "@opentelemetry/semantic-conventions": "^1.45.0"
     },
     "peerDependencies": {
-        "@cleverbrush/di": "^5.0.0",
-        "@cleverbrush/log": "^5.0.0",
-        "@cleverbrush/server": "^5.0.0",
+        "@cleverbrush/di": "^6.0.0",
+        "@cleverbrush/log": "^6.0.0",
+        "@cleverbrush/server": "^6.0.0",
         "@opentelemetry/instrumentation-http": "^0.303.0",
         "@opentelemetry/instrumentation-runtime-node": "^0.40.0",
         "@opentelemetry/instrumentation-undici": "^0.37.0",
@@ -109,5 +109,5 @@
     },
     "type": "module",
     "types": "./dist/index.d.ts",
-    "version": "5.2.0"
+    "version": "6.0.0"
 }
