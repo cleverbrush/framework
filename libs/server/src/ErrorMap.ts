@@ -12,9 +12,7 @@ import type { EndpointBuilder, Handler, ResponsesOf } from './Endpoint.js';
 
 /** Explicit, contract-checkable responses supported by error policies. */
 export type ErrorResponse =
-    | JsonResult<number, unknown>
-    | NoContentResult
-    | StatusCodeResult<number>;
+    JsonResult<number, unknown> | NoContentResult | StatusCodeResult<number>;
 
 /** The declared JSON and bodyless responses of an HTTP endpoint. */
 export type ErrorResponsesOf<E> = {

@@ -9,6 +9,7 @@ export default defineConfig({
         projects: [
             'libs/*',
             {
+                extends: false,
                 test: {
                     name: 'scripts',
                     include: ['scripts/**/*.test.mjs'],
@@ -16,11 +17,6 @@ export default defineConfig({
                 }
             }
         ],
-        benchmark: {
-            ...(process.env.BENCH_JSON
-                ? { outputJson: process.env.BENCH_JSON }
-                : {})
-        },
         include: [
             'libs/**/src/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'
         ],
@@ -30,7 +26,7 @@ export default defineConfig({
                 '**/node_modules/**',
                 '**/dist/**',
                 '**/*.d.ts',
-                '**/*.test-d.ts',
+                '**/*.test-d.{ts,tsx}',
                 '**/src/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}',
                 'libs/**/src/index.ts',
                 'libs/**/src/types.ts',

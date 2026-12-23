@@ -8,9 +8,9 @@ import { number, object } from '@cleverbrush/schema';
 import { SpanStatusCode } from '@opentelemetry/api';
 import {
     InMemorySpanExporter,
-    SimpleSpanProcessor
-} from '@opentelemetry/sdk-trace-base';
-import { NodeTracerProvider } from '@opentelemetry/sdk-trace-node';
+    SimpleSpanProcessor,
+    TracerProvider
+} from '@opentelemetry/sdk-trace';
 import {
     afterAll,
     afterEach,
@@ -30,11 +30,12 @@ import type { RequestContext } from '../../../server/src/RequestContext.js';
 import { route } from '../../../server/src/route.js';
 import { createServer, type Server } from '../../../server/src/Server.js';
 import { withRequestSignal } from '../../../server/src/withRequestSignal.js';
+import { registerTracer, shutdownTracer } from '../../test-fixtures/tracer.js';
 import { tracingMiddleware } from './tracing.js';
 
 const exporter = new InMemorySpanExporter();
-const provider = new NodeTracerProvider({
-    spanProcessors: [new SimpleSpanProcessor(exporter)]
+const provider = new TracerProvider({
+    spanProcessors: [new SimpleSpanProcessor({ exporter })]
 });
 const events: LogEvent[] = [];
 const logger = createLogger({
@@ -65,7 +66,7 @@ const observe = async (outcome: string, statusCode?: number) => {
     return span;
 };
 
-beforeAll(() => provider.register());
+beforeAll(() => registerTracer(provider));
 beforeEach(() => {
     exporter.reset();
     events.length = 0;
@@ -77,7 +78,7 @@ afterEach(async () => {
 });
 afterAll(async () => {
     await logger.dispose();
-    await provider.shutdown();
+    await shutdownTracer(provider);
 });
 
 describe('final HTTP tracing and logging', () => {

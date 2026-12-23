@@ -7,7 +7,7 @@
     "dependencies": {
         "@cleverbrush/async": "^5.2.0",
         "@cleverbrush/deep": "^5.2.0",
-        "@clickhouse/client": "^1.18.2"
+        "@clickhouse/client": "^1.26.0"
     },
     "peerDependencies": {
         "knex": ">=3.1.0"

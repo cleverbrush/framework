@@ -1,5 +1,5 @@
 {
-    "$schema": "https://biomejs.dev/schemas/2.4.9/schema.json",
+    "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
     "vcs": {
         "enabled": true,
         "clientKind": "git",
@@ -14,7 +14,7 @@
     "linter": {
         "enabled": true,
         "rules": {
-            "recommended": true,
+            "preset": "recommended",
             "suspicious": {
                 "noExplicitAny": "off",
                 "noImplicitAnyLet": "off"
@@ -40,6 +40,11 @@
             "arrowParentheses": "asNeeded"
         }
     },
+    "markdown": {
+        "formatter": {
+            "enabled": false
+        }
+    },
     "files": {
         "includes": [
             "libs/**",
@@ -53,6 +58,19 @@
         ]
     },
     "overrides": [
+        {
+            "includes": [
+                "libs/client/src/react/*.test.ts",
+                "libs/react-form/src/*.test.tsx"
+            ],
+            "linter": {
+                "rules": {
+                    "correctness": {
+                        "noComponentHookFactories": "off"
+                    }
+                }
+            }
+        },
         {
             "includes": ["libs/react-form/**"],
             "linter": {

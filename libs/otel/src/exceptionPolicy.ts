@@ -12,9 +12,7 @@ export interface SanitizedException {
  * safe fields; `raw` deliberately opts into original exception details.
  */
 export type ExceptionPolicy =
-    | 'omit'
-    | 'raw'
-    | ((error: unknown) => SanitizedException | undefined);
+    'omit' | 'raw' | ((error: unknown) => SanitizedException | undefined);
 
 /** @internal Never let exception inspection replace an application failure. */
 export function sanitizeException(

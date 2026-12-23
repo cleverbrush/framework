@@ -24,8 +24,7 @@ export type EnvField<T extends SchemaBuilder<any, any, any, any, any>> = {
  * this type, producing a compile-time error.
  */
 export type EnvConfigNode =
-    | EnvField<any>
-    | { readonly [key: string]: EnvConfigNode };
+    EnvField<any> | { readonly [key: string]: EnvConfigNode };
 
 /**
  * Top-level config descriptor: a record of `EnvConfigNode`s.

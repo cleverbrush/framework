@@ -12,8 +12,7 @@ function escapeJsonPointerSegment(s: string): string {
 }
 
 type Resolver =
-    | ((schema: SchemaBuilder<any, any, any>) => string | null)
-    | undefined;
+    ((schema: SchemaBuilder<any, any, any>) => string | null) | undefined;
 
 function convertNodeInner(
     schema: SchemaBuilder<any, any, any>,

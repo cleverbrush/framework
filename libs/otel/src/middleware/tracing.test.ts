@@ -1,10 +1,9 @@
-import { propagation, trace } from '@opentelemetry/api';
-import { W3CTraceContextPropagator } from '@opentelemetry/core';
+import { trace } from '@opentelemetry/api';
 import {
     InMemorySpanExporter,
-    SimpleSpanProcessor
-} from '@opentelemetry/sdk-trace-base';
-import { NodeTracerProvider } from '@opentelemetry/sdk-trace-node';
+    SimpleSpanProcessor,
+    TracerProvider
+} from '@opentelemetry/sdk-trace';
 import {
     afterAll,
     afterEach,
@@ -16,20 +15,20 @@ import {
 } from 'vitest';
 import { endpoint, mapHandlers } from '../../../server/src/Endpoint.js';
 import { createServer, type Server } from '../../../server/src/Server.js';
+import { registerTracer, shutdownTracer } from '../../test-fixtures/tracer.js';
 import { OTEL_SPAN_ITEM_KEY, tracingMiddleware } from './tracing.js';
 
 const exporter = new InMemorySpanExporter();
-const provider = new NodeTracerProvider({
-    spanProcessors: [new SimpleSpanProcessor(exporter)]
+const provider = new TracerProvider({
+    spanProcessors: [new SimpleSpanProcessor({ exporter })]
 });
 
 beforeAll(() => {
-    provider.register();
-    propagation.setGlobalPropagator(new W3CTraceContextPropagator());
+    registerTracer(provider);
 });
 
 afterAll(async () => {
-    await provider.shutdown();
+    await shutdownTracer(provider);
 });
 
 beforeEach(() => exporter.reset());

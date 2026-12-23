@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import { typescriptCli } from './typescript-cli.mjs';
 import { assertPackageLicense } from './package-license.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -133,8 +134,7 @@ try {
         join(directory, 'consumer.ts'),
         declarations + '\n' + readmeExample
     );
-    execute(process.execPath, [
-        join(root, 'node_modules/typescript/bin/tsc'),
+    const typecheck = [
         '--noEmit',
         '--strict',
         '--skipLibCheck',
@@ -150,7 +150,13 @@ try {
         '--moduleResolution',
         'bundler',
         'consumer.ts'
-    ]);
+    ];
+    for (const compiler of [
+        typescriptCli(),
+        typescriptCli(new URL('./api-docs/package.json', import.meta.url))
+    ]) {
+        execute(process.execPath, [compiler, ...typecheck]);
+    }
     await build({
         stdin: {
             contents: `import * as schema from '@cleverbrush/schema'; import * as client from '@cleverbrush/client'; import * as form from '@cleverbrush/react-form'; import * as contract from '@cleverbrush/server/contract'; globalThis.framework = { schema, client, form, contract };`,

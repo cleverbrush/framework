@@ -37,7 +37,7 @@
         "clean": "rm -rf dist tsconfig.tsbuildinfo"
     },
     "devDependencies": {
-        "@types/node": "^25.4.0"
+        "@types/node": "^24.19.5"
     },
     "type": "module",
     "types": "./dist/index.d.ts",

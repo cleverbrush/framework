@@ -33,8 +33,7 @@ const finishGroup = Symbol('finishReadPredicateGroup');
 
 /** Select a column from the current reader's ordinary or aliased table context. */
 export type ReadPredicateSelector<C> =
-    | ((columns: C) => AliasedColumn<any>)
-    | (keyof C & string);
+    ((columns: C) => AliasedColumn<any>) | (keyof C & string);
 /** @internal Infer the storage representation from the selected column. */
 export type PredicateValue<C, S> = S extends (
     columns: C

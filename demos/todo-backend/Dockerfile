@@ -38,6 +38,7 @@ COPY demos/todo-frontend/package.json ./demos/todo-frontend/
 COPY websites/docs/package.json ./websites/docs/
 COPY websites/schema/package.json ./websites/schema/
 COPY websites/shared/package.json ./websites/shared/
+COPY scripts/api-docs/package.json ./scripts/api-docs/
 
 # Install all workspace dependencies
 RUN npm ci --ignore-scripts
@@ -85,4 +86,4 @@ ENV NODE_ENV=production
 
 EXPOSE 3000
 
-CMD ["node", "--import", "@opentelemetry/instrumentation/hook.mjs", "--import", "./dist/telemetry.js", "dist/index.js"]
+CMD ["node", "--experimental-loader=@opentelemetry/instrumentation/hook.mjs", "--import", "./dist/telemetry.js", "dist/index.js"]
