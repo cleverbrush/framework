@@ -1,5 +1,15 @@
 # @cleverbrush/server-openapi
 
+## 6.0.0
+
+### Patch Changes
+
+- Updated dependencies [ee2ba68]
+  - @cleverbrush/server@6.0.0
+  - @cleverbrush/auth@6.0.0
+  - @cleverbrush/schema@6.0.0
+  - @cleverbrush/schema-json@6.0.0
+
 ## 5.2.0
 
 No changes in this release.

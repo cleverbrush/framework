@@ -5,9 +5,9 @@
         "email": "andrew_zol@cleverbrush.com"
     },
     "dependencies": {
-        "@cleverbrush/auth": "^5.2.0",
-        "@cleverbrush/di": "^5.2.0",
-        "@cleverbrush/schema": "^5.2.0",
+        "@cleverbrush/auth": "^6.0.0",
+        "@cleverbrush/di": "^6.0.0",
+        "@cleverbrush/schema": "^6.0.0",
         "@fastify/busboy": "^3.2.7",
         "ws": "^8.23.4"
     },
@@ -58,5 +58,5 @@
     },
     "type": "module",
     "types": "./dist/index.d.ts",
-    "version": "5.2.0"
+    "version": "6.0.0"
 }

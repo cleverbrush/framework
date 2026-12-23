@@ -1,5 +1,12 @@
 # @cleverbrush/env
 
+## 6.0.0
+
+### Patch Changes
+
+- @cleverbrush/deep@6.0.0
+  - @cleverbrush/schema@6.0.0
+
 ## 5.2.0
 
 ### Patch Changes

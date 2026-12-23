@@ -1,5 +1,11 @@
 # @cleverbrush/scheduler
 
+## 6.0.0
+
+### Patch Changes
+
+- @cleverbrush/schema@6.0.0
+
 ## 5.2.0
 
 ### Patch Changes

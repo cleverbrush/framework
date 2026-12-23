@@ -1,5 +1,12 @@
 # @cleverbrush/orm-cli
 
+## 6.0.0
+
+### Patch Changes
+
+- Updated dependencies [ee2ba68]
+  - @cleverbrush/knex-schema@6.0.0
+
 ## 5.2.0
 
 ### Patch Changes

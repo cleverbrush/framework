@@ -1,5 +1,12 @@
 # @cleverbrush/knex-clickhouse
 
+## 6.0.0
+
+### Patch Changes
+
+- @cleverbrush/async@6.0.0
+  - @cleverbrush/deep@6.0.0
+
 ## 5.2.0
 
 ### Patch Changes
