@@ -67,7 +67,7 @@
         "@cleverbrush/di": "*",
         "@cleverbrush/server": "*",
         "@cleverbrush/knex-clickhouse": "*",
-        "@types/node": "^24.19.5"
+        "@types/node": "^26.6.12"
     },
     "type": "module",
     "types": "./dist/index.d.ts",
