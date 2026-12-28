@@ -29,6 +29,6 @@
     "dependencies": {
         "@cleverbrush/storage": "^6.0.0",
         "@aws-sdk/client-s3": "^3.1196.0",
-        "@aws-sdk/lib-storage": "^3.1196.0"
+        "@aws-sdk/lib-storage": "^3.1197.0"
     }
 }
